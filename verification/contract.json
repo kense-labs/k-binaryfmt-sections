@@ -1,0 +1,8 @@
+{
+  "scope": "段虚拟地址空间映射器，将虚拟地址（VMA）换算为文件偏移，正确拦截未映射地址与 NOBITS/BSS 零文件段。",
+  "domain": "2 个段（PROGBITS/NOBITS）下各虚拟地址查询共 24 组地址映射验证。",
+  "mutant": [
+    "            if t.nobits[i] == 1 {",
+    "            if false {"
+  ]
+}

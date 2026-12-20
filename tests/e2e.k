@@ -11,5 +11,6 @@ fn main() {
     assert(binaryfmt_sections::sections_diagnostic(bss.rc) == "virtual address falls in NOBITS/BSS section without file backing");
 
     assert(!binaryfmt_sections::map_address(sm, 100).ok);
+    assert(binaryfmt_sections::sections_diagnostic(99) == "virtual address not mapped by any section");
     print("E2E OK");
 }

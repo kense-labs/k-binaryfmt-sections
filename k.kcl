@@ -1,6 +1,6 @@
 package {
     name = "binaryfmt_sections"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1170 K 段空间映射 (系统互操作 / 程序与对象文件)"

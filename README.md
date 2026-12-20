@@ -1,6 +1,6 @@
 # k-binaryfmt-sections
 
-K1170 · 段空间映射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1170 · 段空间映射 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 段虚拟地址空间映射器，将虚拟地址（VMA）换算为文件偏移，正确拦截未映射地址与 NOBITS/BSS 零文件段。
 
@@ -11,7 +11,7 @@ K1170 · 段空间映射 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import binaryfmt_sections;`：
 
 ```sh
-k add kense-labs/k-binaryfmt-sections --version "^0.1.0"
+k add kense-labs/k-binaryfmt-sections --version "^0.1.1"
 k lock
 k audit
 ```

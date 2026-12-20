@@ -1,7 +1,7 @@
 namespace binaryfmt_sections;
 
 import std;
-import .internal.core;
+import .internal.binaryfmt_sections_core;
 
 struct SectionMap {
     count:     i64    = 2,
@@ -26,7 +26,7 @@ fn sections_diagnostic(rc: i64) -> const u8[:] {
 
 fn map_address(t: const SectionMap&, vaddr: i64) -> MappedAddr {
     for i in 0..t.count {
-        if core::in_vma(vaddr, t.vmas[i], t.sizes[i]) {
+        if binaryfmt_sections_core::in_vma(vaddr, t.vmas[i], t.sizes[i]) {
             if t.nobits[i] == 1 {
                 return MappedAddr { ok: false, rc: 1, section_idx: i, file_offset: -1 };
             }

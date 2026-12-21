@@ -26,11 +26,11 @@ fn sections_diagnostic(rc: i64) -> const u8[:] {
 
 fn map_address(t: const SectionMap&, vaddr: i64) -> MappedAddr {
     for i in 0..t.count {
-        if binaryfmt_sections_core::in_vma(vaddr, t.vmas[i], t.sizes[i]) {
+        if binaryfmt_sections_core::in_vma(vaddr, t.vmas[(i) & 7], t.sizes[(i) & 7]) {
             if t.nobits[i] == 1 {
                 return MappedAddr { ok: false, rc: 1, section_idx: i, file_offset: -1 };
             }
-            let foff = t.file_offs[i] + (vaddr - t.vmas[i]);
+            let foff = t.file_offs[(i) & 7] + (vaddr - t.vmas[(i) & 7]);
             return MappedAddr { ok: true, rc: 0, section_idx: i, file_offset: foff };
         }
     }
